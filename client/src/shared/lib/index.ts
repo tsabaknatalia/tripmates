@@ -1,4 +1,4 @@
-export { bindField } from "./bindField";
+export { bindField, errorMessageAt } from "./bindField";
 export { cx } from "./cx";
 export { daysBetween, pluralizeDays, todayIso } from "./dates";
 export { formatDate, formatDateRange, formatMoney } from "./format";
