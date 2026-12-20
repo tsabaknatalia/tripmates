@@ -29,5 +29,5 @@ export function formatDateRange(startDate: string, endDate: string): string {
   if (startDate === endDate) {
     return formatDate(startDate);
   }
-  return `${shortDateFormatter.format(new Date(`${startDate}T00:00:00Z`))} — ${formatDate(endDate)}`;
+  return `${shortDateFormatter.format(new Date(`${startDate}T00:00:00Z`))} - ${formatDate(endDate)}`;
 }

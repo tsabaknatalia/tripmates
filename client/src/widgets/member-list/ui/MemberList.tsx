@@ -31,9 +31,13 @@ export function MemberList({ trip }: { trip: TripDetails }) {
                 <strong>{member.name}</strong>
                 <span className={styles.email}>{member.email}</span>
               </span>
-              <MemberRoleBadge role={member.role} />
+              <span className={styles.badge}>
+                <MemberRoleBadge role={member.role} />
+              </span>
               {canRemove(member, viewer?.id, isOwner) ? (
-                <RemoveMemberButton tripId={trip.id} member={member} isSelf={member.userId === viewer?.id} />
+                <span className={styles.action}>
+                  <RemoveMemberButton tripId={trip.id} member={member} isSelf={member.userId === viewer?.id} />
+                </span>
               ) : null}
             </li>
           ))}

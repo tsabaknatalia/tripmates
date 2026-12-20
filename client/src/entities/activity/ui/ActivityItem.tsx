@@ -15,7 +15,7 @@ interface ActivityItemProps {
 export function ActivityItem({ activity, actions }: ActivityItemProps) {
   return (
     <article className={styles.item}>
-      <span className={styles.time}>{activity.time ?? "—"}</span>
+      <span className={styles.time}>{activity.time ?? "-"}</span>
       <div className={styles.body}>
         <div className={styles.top}>
           <h3 className={styles.title}>{activity.title}</h3>

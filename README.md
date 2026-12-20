@@ -1,6 +1,6 @@
 # TripMates
 
-Вебзастосунок для планування спільних подорожей та обліку спільних витрат учасників. Рівень складності — A: клієнт React + TypeScript, власний REST API на Node.js, база даних PostgreSQL, автентифікація JWT.
+Вебзастосунок для планування спільних подорожей та обліку спільних витрат учасників. Рівень складності - A: клієнт React + TypeScript, власний REST API на Node.js, база даних PostgreSQL, автентифікація JWT.
 
 - Розгорнутий застосунок: _додати посилання після деплою_
 - API: _додати посилання після деплою_
@@ -8,7 +8,7 @@
 
 ## Можливості
 
-- Реєстрація та вхід; паролі зберігаються як хеші bcrypt, доступ до API — за JWT.
+- Реєстрація та вхід; паролі зберігаються як хеші bcrypt, доступ до API - за JWT.
 - Поїздки: створення, редагування, видалення (лише організатор); список з пошуком, фільтром за статусом, сортуванням і пагінацією; параметри списку зберігаються в URL.
 - Учасники: запрошення за поштою зареєстрованого користувача, вилучення організатором, вихід із поїздки.
 - План поїздки по днях: пункти з датою (в межах поїздки), часом, місцем і категорією.
@@ -26,7 +26,7 @@
 | Спільне | пакет `@tripmates/shared`: схеми Zod і типи контрактів API для клієнта й сервера |
 | Якість | ESLint 10 з межами архітектури (`eslint-plugin-boundaries`), Vitest |
 
-Архітектура й правила, які перевіряє лінтер, описані в [docs/architecture.md](docs/architecture.md); контракт API — у [docs/api.md](docs/api.md).
+Архітектура й правила, які перевіряє лінтер, описані в [docs/architecture.md](docs/architecture.md); контракт API - у [docs/api.md](docs/api.md).
 
 ## Структура репозиторію
 
@@ -68,11 +68,11 @@ docs/     архітектура та контракт API
 
 | Змінна | Де | Призначення | Типово |
 | --- | --- | --- | --- |
-| `DATABASE_URL` | server | рядок підключення PostgreSQL | — |
-| `JWT_SECRET` | server | ключ підпису токенів, ≥ 32 символи | — |
+| `DATABASE_URL` | server | рядок підключення PostgreSQL | - |
+| `JWT_SECRET` | server | ключ підпису токенів, ≥ 32 символи | - |
 | `JWT_TTL_SECONDS` | server | строк дії токена | `604800` (7 днів) |
 | `PORT` | server | порт API | `4000` |
-| `CORS_ORIGINS` | server | дозволені адреси клієнта через кому, обовʼязкова | — |
+| `CORS_ORIGINS` | server | дозволені адреси клієнта через кому, обовʼязкова | - |
 | `NODE_ENV` | server | `development`, `production` або `test` | `development` |
 | `VITE_API_URL` | client | адреса API | `http://localhost:4000/api` |
 
@@ -86,7 +86,7 @@ docs/     архітектура та контракт API
 
 | Команда (з кореня) | Дія |
 | --- | --- |
-| `npm run lint` | ESLint у всіх пакетах, будь-яке попередження — помилка |
+| `npm run lint` | ESLint у всіх пакетах, будь-яке попередження - помилка |
 | `npm run typecheck` | перевірка типів TypeScript у всіх пакетах |
 | `npm test` | модульні тести Vitest: схеми, гроші, баланси |
 | `npm run build` | збірка shared, server і client; збірка клієнта спершу проганяє ESLint |
@@ -94,5 +94,5 @@ docs/     архітектура та контракт API
 ## Розгортання
 
 - База даних: Neon або Supabase (PostgreSQL).
-- Сервер (Render): збірка `npm ci && npm run build -w shared && npm run build -w server`, старт `npm run db:migrate -w server && npm run start -w server`; змінні оточення — у налаштуваннях сервісу, `CORS_ORIGINS` — адреса клієнта на Vercel.
-- Клієнт (Vercel): корінь — `client`, збірка `npm run build`, змінна `VITE_API_URL`; `client/vercel.json` повертає `index.html` для маршрутів SPA.
+- Сервер (Render): збірка `npm ci && npm run build -w shared && npm run build -w server`, старт `npm run db:migrate -w server && npm run start -w server`; змінні оточення - у налаштуваннях сервісу, `CORS_ORIGINS` - адреса клієнта на Vercel.
+- Клієнт (Vercel): корінь - `client`, збірка `npm run build`, змінна `VITE_API_URL`; `client/vercel.json` повертає `index.html` для маршрутів SPA.

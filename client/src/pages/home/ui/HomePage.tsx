@@ -1,3 +1,4 @@
+import { selectIsAuthenticated, useSessionStore } from "@/entities/session";
 import { ROUTES } from "@/shared/config";
 import { cx, useDocumentTitle } from "@/shared/lib";
 import { ButtonLink, Card } from "@/shared/ui";
@@ -12,6 +13,7 @@ const FEATURES = [
 
 export function HomePage() {
   useDocumentTitle("Головна");
+  const isAuthenticated = useSessionStore(selectIsAuthenticated);
   return (
     <>
       <section className={styles.hero} aria-labelledby="home-title">
@@ -23,9 +25,11 @@ export function HomePage() {
         </p>
         <div className={styles.actions}>
           <ButtonLink to={ROUTES.trips}>Перейти до поїздок</ButtonLink>
-          <ButtonLink to={ROUTES.register} variant="secondary">
-            Створити акаунт
-          </ButtonLink>
+          {isAuthenticated ? null : (
+            <ButtonLink to={ROUTES.register} variant="secondary">
+              Створити акаунт
+            </ButtonLink>
+          )}
         </div>
       </section>
       <ul className={cx(styles.features, "motion-stagger")} aria-label="Можливості">

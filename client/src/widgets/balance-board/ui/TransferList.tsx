@@ -14,7 +14,7 @@ interface TransferListProps {
 
 export function TransferList({ tripId, transfers, currency, nameOf }: TransferListProps) {
   if (transfers.length === 0) {
-    return <p className={styles.muted}>Усі розрахунки закрито — ніхто нікому не винен.</p>;
+    return <p className={styles.muted}>Усі розрахунки закрито - ніхто нікому не винен.</p>;
   }
   return (
     <ul className={styles.list}>
