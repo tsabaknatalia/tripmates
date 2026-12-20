@@ -50,7 +50,7 @@ docs/     архітектура та контракт API
    cp server/.env.example server/.env
    cp client/.env.example client/.env
    ```
-   У `server/.env` вказати `DATABASE_URL` і `JWT_SECRET` (щонайменше 32 випадкові символи).
+   У `server/.env` вказати `DATABASE_URL`, `JWT_SECRET` (щонайменше 32 випадкові символи) і `CORS_ORIGINS`.
 3. Зібрати спільний пакет, застосувати міграції та, за бажанням, заповнити демо-даними:
    ```bash
    npm run build -w shared
@@ -72,7 +72,7 @@ docs/     архітектура та контракт API
 | `JWT_SECRET` | server | ключ підпису токенів, ≥ 32 символи | — |
 | `JWT_TTL_SECONDS` | server | строк дії токена | `604800` (7 днів) |
 | `PORT` | server | порт API | `4000` |
-| `CORS_ORIGINS` | server | дозволені адреси клієнта через кому | `http://localhost:5173` |
+| `CORS_ORIGINS` | server | дозволені адреси клієнта через кому, обовʼязкова | — |
 | `NODE_ENV` | server | `development`, `production` або `test` | `development` |
 | `VITE_API_URL` | client | адреса API | `http://localhost:4000/api` |
 
