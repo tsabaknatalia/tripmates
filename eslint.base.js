@@ -31,6 +31,7 @@ const namingConvention = [
   },
   { selector: "function", format: ["camelCase"] },
   { selector: "parameter", format: ["camelCase"] },
+  { selector: "parameter", filter: { regex: "^_$", match: true }, format: null },
   { selector: "typeLike", format: ["PascalCase"] },
   { selector: "enumMember", format: ["PascalCase"] },
   { selector: ["objectLiteralProperty", "typeProperty"], format: null },
@@ -50,6 +51,7 @@ const sizeRules = (functionLines) => ({
 
 export function createBaseConfig({ tsconfigRootDir, functionLines = SIZE_LIMITS.functionLines }) {
   return [
+    { ignores: ["dist/**", "coverage/**", "eslint.config.js"] },
     js.configs.recommended,
     ...tseslint.configs.strictTypeChecked,
     ...tseslint.configs.stylisticTypeChecked,
@@ -116,7 +118,7 @@ export function createBaseConfig({ tsconfigRootDir, functionLines = SIZE_LIMITS.
       },
     },
     {
-      files: ["*.config.ts", "*.config.js", "eslint.config.js"],
+      files: ["*.config.ts"],
       rules: { "import-x/no-default-export": "off" },
     },
   ];
