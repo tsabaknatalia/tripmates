@@ -1,2 +1,3 @@
 export { TripLayoutPage } from "./ui/TripLayoutPage";
-export { TripMembersTab, TripOverviewTab } from "./ui/TripTabs";
+export { ActivityEditorPage } from "./ui/ActivityEditorPage";
+export { TripMembersTab, TripOverviewTab, TripPlanTab } from "./ui/TripTabs";

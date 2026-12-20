@@ -1,3 +1,4 @@
+import { ActivityPlan } from "@/widgets/activity-plan";
 import { MemberList } from "@/widgets/member-list";
 import { TripOverview } from "@/widgets/trip-overview";
 
@@ -6,6 +7,11 @@ import { useRouteTrip } from "../model/useRouteTrip";
 export function TripOverviewTab() {
   const { data: trip } = useRouteTrip();
   return trip ? <TripOverview trip={trip} /> : null;
+}
+
+export function TripPlanTab() {
+  const { data: trip } = useRouteTrip();
+  return trip ? <ActivityPlan trip={trip} /> : null;
 }
 
 export function TripMembersTab() {
