@@ -6,6 +6,8 @@ import { TripHeader } from "@/widgets/trip-header";
 
 import { useRouteTrip } from "../model/useRouteTrip";
 
+import styles from "./TripLayoutPage.module.css";
+
 export function TripLayoutPage() {
   const { data: trip, error, isPending, refetch } = useRouteTrip();
   useDocumentTitle(trip?.title ?? "Поїздка");
@@ -19,7 +21,9 @@ export function TripLayoutPage() {
   return (
     <>
       <TripHeader trip={trip} />
-      <Outlet />
+      <div className={styles.tabPanel}>
+        <Outlet />
+      </div>
     </>
   );
 }

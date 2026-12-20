@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useLocation } from "react-router";
 
 import { TripStatusBadge } from "@/entities/trip";
 import { DeleteTripButton } from "@/features/trip-delete";
@@ -22,8 +22,16 @@ function tabsFor(tripId: string) {
   ];
 }
 
+function activeTabIndex(tabs: { to: string }[], pathname: string): number {
+  const index = tabs.findLastIndex((tab) => pathname.startsWith(tab.to));
+  return Math.max(index, 0);
+}
+
 export function TripHeader({ trip }: { trip: TripDetails }) {
   const isOwner = trip.myRole === "owner";
+  const { pathname } = useLocation();
+  const tabs = tabsFor(trip.id);
+  const activeIndex = activeTabIndex(tabs, pathname);
   return (
     <>
       <PageHeader
@@ -47,9 +55,15 @@ export function TripHeader({ trip }: { trip: TripDetails }) {
       />
       <nav aria-label="Розділи поїздки">
         <ul className={styles.tabs}>
-          {tabsFor(trip.id).map((tab) => (
+          {tabs.map((tab, index) => (
             <li key={tab.to}>
-              <NavLink to={tab.to} end={tab.isEnd} className={tabClass}>
+              <NavLink
+                to={tab.to}
+                end={tab.isEnd}
+                className={tabClass}
+                viewTransition
+                data-nav-direction={index < activeIndex ? "back" : "forward"}
+              >
                 {tab.label}
               </NavLink>
             </li>
