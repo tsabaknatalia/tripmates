@@ -51,16 +51,23 @@ enum SplitMode {
   exact
 }
 
+enum IdempotentResource {
+  trip
+  expense
+  settlement
+}
+
 model User {
-  id                String       @id @default(uuid()) @db.Uuid
-  email             String       @unique @db.VarChar(254)
-  name              String       @db.VarChar(60)
-  passwordHash      String       @map("password_hash")
-  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
-  memberships       TripMember[]
-  activities        Activity[]
-  expenses          Expense[]
-  settlements       Settlement[]
+  id              String           @id @default(uuid()) @db.Uuid
+  email           String           @unique @db.VarChar(254)
+  name            String           @db.VarChar(60)
+  passwordHash    String           @map("password_hash")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  memberships     TripMember[]
+  activities      Activity[]
+  expenses        Expense[]
+  settlements     Settlement[]
+  idempotencyKeys IdempotencyKey[]
 
   @@map("users")
 }
@@ -173,4 +180,16 @@ model Settlement {
 
   @@index([tripId, paidOn])
   @@map("settlements")
+}
+
+model IdempotencyKey {
+  userId       String             @map("user_id") @db.Uuid
+  key          String             @db.Uuid
+  resourceType IdempotentResource @map("resource_type")
+  resourceId   String             @map("resource_id") @db.Uuid
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+  @@map("idempotency_keys")
 }

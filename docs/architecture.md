@@ -106,6 +106,7 @@ erDiagram
 - Сума часток дорівнює сумі витрати. Це відкладений тригер-обмеження `check_expense_shares_total`: він перевіряє суму під час коміту транзакції, тож витрату й частки треба записувати в одній транзакції.
 - У поїздки не більше одного організатора (частковий унікальний індекс `trip_members_single_owner_key`).
 - `end_date >= start_date`, `budget >= 0`, сума витрати й переказу `> 0`, частка `>= 0`, переказ не самому собі, час пункту плану у форматі ГГ:ХХ (CHECK-обмеження).
+- Повтор створення з тим самим ключем ідемпотентності не створить дубля: ключ записується в `idempotency_keys` у тій самій транзакції, що й запис, а первинний ключ `(user_id, key)` не дає двом паралельним запитам пройти обом.
 - Пошта користувача унікальна. Учасник не повторюється в поїздці, частка учасника не повторюється у витраті (первинні ключі).
 
 Правила, які тримаються лише в коді (схеми Zod і сервіси), без обмеження БД:
@@ -126,6 +127,7 @@ erDiagram
 | `activities` | `id` | `id → trip_id, title, date, time, location, notes, category, created_by_id` | BCNF |
 | `expenses` | `id`, `(id, trip_id)` | `id → trip_id, title, amount, category, spent_on, paid_by_id, split_mode, …` | BCNF |
 | `expense_shares` | `(expense_id, user_id)` | `(expense_id, user_id) → amount`; `expense_id → trip_id` | 1НФ: свідома денормалізація, див. нижче |
+| `idempotency_keys` | `(user_id, key)` | `(user_id, key) → resource_type, resource_id, created_at` | BCNF; `resource_id` без зовнішнього ключа, бо вказує на різні таблиці залежно від `resource_type` |
 | `settlements` | `id` | `id → trip_id, from_user_id, to_user_id, amount, paid_on, note, created_by_id` | BCNF |
 
 Рішення, що прибирають аномалії:

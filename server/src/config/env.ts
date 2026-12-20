@@ -7,14 +7,14 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, { error: "JWT_SECRET має містити щонайменше 32 символи" }),
   JWT_TTL_SECONDS: z.coerce.number().int().positive().default(604_800),
   CORS_ORIGINS: z
-    .string()
-    .default("http://localhost:5173")
+    .string({ error: "CORS_ORIGINS обовʼязкова: адреси клієнта через кому" })
     .transform((value) =>
       value
         .split(",")
         .map((origin) => origin.trim())
         .filter((origin) => origin !== ""),
-    ),
+    )
+    .pipe(z.array(z.url({ error: "CORS_ORIGINS має містити повні адреси, наприклад https://app.example.com" })).min(1)),
 });
 
 const parsed = envSchema.safeParse(process.env);

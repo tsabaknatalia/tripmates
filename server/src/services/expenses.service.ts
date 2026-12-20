@@ -4,8 +4,16 @@ import { expensesRepository } from "../repositories/expenses.repository.js";
 import { membersRepository } from "../repositories/members.repository.js";
 
 import { accessService } from "./access.service.js";
+import { idempotencyService } from "./idempotency.service.js";
 
 import type { Expense, ExpenseInput, ExpenseListQuery } from "@tripmates/shared";
+
+interface ExpenseCreate {
+  tripId: string;
+  userId: string;
+  input: ExpenseInput;
+  key: string | undefined;
+}
 
 interface ExpenseRef {
   tripId: string;
@@ -49,10 +57,16 @@ export const expensesService = {
     return loadExpense(ref);
   },
 
-  create: async (tripId: string, userId: string, input: ExpenseInput): Promise<Expense> => {
+  create: async ({ tripId, userId, input, key }: ExpenseCreate): Promise<Expense> => {
     await accessService.requireMember(tripId, userId);
     await assertParticipantsAreMembers(tripId, input);
-    return expensesRepository.create({ tripId, input, shares: buildShares(input) }, userId);
+    return idempotencyService.createOnce({
+      userId,
+      key,
+      resourceType: "expense",
+      create: () => expensesRepository.create({ tripId, input, shares: buildShares(input) }, userId, key),
+      load: (expenseId) => loadExpense({ tripId, expenseId }),
+    });
   },
 
   update: async (ref: ExpenseRef, userId: string, input: ExpenseInput): Promise<Expense> => {
