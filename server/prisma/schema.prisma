@@ -1,0 +1,176 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Currency {
+  UAH
+  EUR
+  USD
+  PLN
+}
+
+enum TripStatus {
+  planned
+  completed
+  cancelled
+}
+
+enum MemberRole {
+  owner
+  member
+}
+
+enum ActivityCategory {
+  sightseeing
+  food
+  transport
+  lodging
+  leisure
+  other
+}
+
+enum ExpenseCategory {
+  food
+  transport
+  lodging
+  tickets
+  shopping
+  other
+}
+
+enum SplitMode {
+  equal
+  exact
+}
+
+model User {
+  id                String       @id @default(uuid()) @db.Uuid
+  email             String       @unique @db.VarChar(254)
+  name              String       @db.VarChar(60)
+  passwordHash      String       @map("password_hash")
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  memberships       TripMember[]
+  activities        Activity[]
+  expenses          Expense[]
+  settlements       Settlement[]
+
+  @@map("users")
+}
+
+model Trip {
+  id          String       @id @default(uuid()) @db.Uuid
+  title       String       @db.VarChar(80)
+  destination String       @db.VarChar(80)
+  startDate   DateTime     @map("start_date") @db.Date
+  endDate     DateTime     @map("end_date") @db.Date
+  budget      Int?
+  currency    Currency     @default(UAH)
+  status      TripStatus   @default(planned)
+  description String?      @db.VarChar(1000)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+  members     TripMember[]
+  activities  Activity[]
+  expenses    Expense[]
+  settlements Settlement[]
+
+  @@index([startDate])
+  @@map("trips")
+}
+
+model TripMember {
+  tripId              String         @map("trip_id") @db.Uuid
+  userId              String         @map("user_id") @db.Uuid
+  role                MemberRole     @default(member)
+  joinedAt            DateTime       @default(now()) @map("joined_at") @db.Timestamptz(3)
+  trip                Trip           @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paidExpenses        Expense[]      @relation("ExpensePayer")
+  shares              ExpenseShare[] @relation("ShareMember")
+  outgoingSettlements Settlement[]   @relation("SettlementFrom")
+  incomingSettlements Settlement[]   @relation("SettlementTo")
+
+  @@id([tripId, userId])
+  @@index([userId])
+  @@map("trip_members")
+}
+
+model Activity {
+  id          String           @id @default(uuid()) @db.Uuid
+  tripId      String           @map("trip_id") @db.Uuid
+  title       String           @db.VarChar(100)
+  date        DateTime         @db.Date
+  time        String?          @db.VarChar(5)
+  location    String?          @db.VarChar(120)
+  notes       String?          @db.VarChar(500)
+  category    ActivityCategory
+  createdById String           @map("created_by_id") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  trip        Trip             @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  createdBy   User             @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([tripId, date])
+  @@map("activities")
+}
+
+model Expense {
+  id          String          @id @default(uuid()) @db.Uuid
+  tripId      String          @map("trip_id") @db.Uuid
+  title       String          @db.VarChar(100)
+  amount      Int
+  category    ExpenseCategory
+  spentOn     DateTime        @map("spent_on") @db.Date
+  paidById    String          @map("paid_by_id") @db.Uuid
+  splitMode   SplitMode       @map("split_mode")
+  createdById String          @map("created_by_id") @db.Uuid
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+  trip        Trip            @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  payer       TripMember      @relation("ExpensePayer", fields: [tripId, paidById], references: [tripId, userId], onDelete: NoAction)
+  createdBy   User            @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  shares      ExpenseShare[]
+
+  @@unique([id, tripId])
+  @@index([tripId, spentOn])
+  @@map("expenses")
+}
+
+model ExpenseShare {
+  expenseId String     @map("expense_id") @db.Uuid
+  tripId    String     @map("trip_id") @db.Uuid
+  userId    String     @map("user_id") @db.Uuid
+  amount    Int
+  expense   Expense    @relation(fields: [expenseId, tripId], references: [id, tripId], onDelete: Cascade)
+  member    TripMember @relation("ShareMember", fields: [tripId, userId], references: [tripId, userId], onDelete: NoAction)
+
+  @@id([expenseId, userId])
+  @@index([tripId, userId])
+  @@map("expense_shares")
+}
+
+model Settlement {
+  id          String     @id @default(uuid()) @db.Uuid
+  tripId      String     @map("trip_id") @db.Uuid
+  fromUserId  String     @map("from_user_id") @db.Uuid
+  toUserId    String     @map("to_user_id") @db.Uuid
+  amount      Int
+  paidOn      DateTime   @map("paid_on") @db.Date
+  note        String?    @db.VarChar(200)
+  createdById String     @map("created_by_id") @db.Uuid
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  trip        Trip       @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  from        TripMember @relation("SettlementFrom", fields: [tripId, fromUserId], references: [tripId, userId], onDelete: NoAction)
+  to          TripMember @relation("SettlementTo", fields: [tripId, toUserId], references: [tripId, userId], onDelete: NoAction)
+  createdBy   User       @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([tripId, paidOn])
+  @@map("settlements")
+}
