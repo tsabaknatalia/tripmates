@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "shared"
+    "shared",
+    "server"
   ],
   "engines": {
     "node": ">=20.19"
   },
   "scripts": {
-    "build": "npm run build -w shared",
+    "build": "npm run build -w shared && npm run build -w server",
     "lint": "npm run lint --workspaces",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces --if-present",
