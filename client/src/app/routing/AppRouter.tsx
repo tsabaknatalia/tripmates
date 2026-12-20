@@ -42,6 +42,7 @@ const router = createBrowserRouter([
                 path: "expenses/:expenseId/edit",
                 lazy: () => import("@/pages/trip").then((module) => ({ Component: module.ExpenseEditorPage })),
               },
+              { path: "balances", lazy: () => import("@/pages/trip").then((module) => ({ Component: module.TripBalancesTab })) },
               { path: "members", lazy: () => import("@/pages/trip").then((module) => ({ Component: module.TripMembersTab })) },
             ],
           },
