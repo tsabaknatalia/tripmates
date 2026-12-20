@@ -41,11 +41,13 @@ async function createDemoTrip(userIds: [string, string, string]) {
       },
     },
   });
-  const expense = await prisma.expense.create({
-    data: { tripId: trip.id, title: "Оренда будиночка", amount: 900_000, category: "lodging", spentOn: day("2027-07-10"), paidById: anna, splitMode: "equal", createdById: anna },
-  });
-  await prisma.expenseShare.createMany({
-    data: [anna, bohdan, olena].map((userId) => ({ expenseId: expense.id, tripId: trip.id, userId, amount: 300_000 })),
+  await prisma.$transaction(async (tx) => {
+    const expense = await tx.expense.create({
+      data: { tripId: trip.id, title: "Оренда будиночка", amount: 900_000, category: "lodging", spentOn: day("2027-07-10"), paidById: anna, splitMode: "equal", createdById: anna },
+    });
+    await tx.expenseShare.createMany({
+      data: [anna, bohdan, olena].map((userId) => ({ expenseId: expense.id, tripId: trip.id, userId, amount: 300_000 })),
+    });
   });
 }
 
