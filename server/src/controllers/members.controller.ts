@@ -8,11 +8,6 @@ import { membersService } from "../services/members.service.js";
 import type { Request, Response } from "express";
 
 export const membersController = {
-  list: async (req: Request, res: Response) => {
-    const { tripId } = parseWith(tripParamsSchema, req.params);
-    res.json(await membersService.list(tripId, getAuthUserId(res)));
-  },
-
   invite: async (req: Request, res: Response) => {
     const { tripId } = parseWith(tripParamsSchema, req.params);
     const { email } = parseWith(memberInviteSchema, req.body);

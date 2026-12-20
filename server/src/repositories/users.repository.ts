@@ -14,8 +14,6 @@ export const usersRepository = {
   findCredentialsByEmail: (email: string): Promise<UserCredentials | null> =>
     prisma.user.findUnique({ where: { email }, select: { ...publicUserSelect, passwordHash: true } }),
 
-  findById: (id: string): Promise<AuthUser | null> => prisma.user.findUnique({ where: { id }, select: publicUserSelect }),
-
   findByEmail: (email: string): Promise<AuthUser | null> =>
     prisma.user.findUnique({ where: { email }, select: publicUserSelect }),
 

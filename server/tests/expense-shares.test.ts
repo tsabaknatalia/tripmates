@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildShares, findForeignParticipants } from "../src/domain/expense-shares.js";
+import { buildShares } from "../src/domain/expense-shares.js";
 
 const base = { title: "Таксі", category: "transport", spentOn: "2026-07-01", paidById: "anna" } as const;
 
@@ -20,14 +20,5 @@ describe("buildShares", () => {
       { userId: "bohdan", amount: 30 },
     ];
     expect(buildShares({ ...base, amount: 100, splitMode: "exact", shares: exact })).toEqual(exact);
-  });
-});
-
-describe("findForeignParticipants", () => {
-  it("повертає учасників частки, яких немає серед учасників поїздки", () => {
-    const input = { ...base, amount: 100, splitMode: "equal", participantIds: ["anna", "stranger"] } as const;
-    expect(findForeignParticipants({ ...input, participantIds: [...input.participantIds] }, new Set(["anna"]))).toEqual([
-      "stranger",
-    ]);
   });
 });
