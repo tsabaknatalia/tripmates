@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 
+import { ThemeToggle } from "@/features/theme-toggle";
 import { ROUTES } from "@/shared/config";
 import { cx } from "@/shared/lib";
 
@@ -24,6 +25,7 @@ export function AppHeader() {
             Про застосунок
           </NavLink>
         </nav>
+        <ThemeToggle />
         <UserMenu />
       </div>
     </header>
