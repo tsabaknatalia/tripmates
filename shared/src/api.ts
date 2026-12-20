@@ -7,6 +7,8 @@ export const ERROR_CODES = [
   "INTERNAL_ERROR",
 ] as const;
 
+export const IDEMPOTENCY_HEADER = "Idempotency-Key";
+
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
 export type FieldErrors = Record<string, string>;
