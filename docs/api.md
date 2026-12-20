@@ -16,7 +16,6 @@
 | --- | --- | --- |
 | `POST /auth/register` | `{ name, email, password }` | 201 `{ user, token }`; 400; 409 пошта зайнята |
 | `POST /auth/login` | `{ email, password }` | 200 `{ user, token }`; 400; 401 невірні дані |
-| `GET /auth/me` | — | 200 `AuthUser`; 401 |
 
 ## Поїздки
 

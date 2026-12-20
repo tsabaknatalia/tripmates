@@ -1,6 +1,5 @@
 import { loginSchema, registerSchema } from "@tripmates/shared";
 
-import { getAuthUserId } from "../http/auth-context.js";
 import { parseWith } from "../http/parse.js";
 import { authService } from "../services/auth.service.js";
 
@@ -15,9 +14,5 @@ export const authController = {
   login: async (req: Request, res: Response) => {
     const input = parseWith(loginSchema, req.body);
     res.json(await authService.login(input));
-  },
-
-  me: async (_req: Request, res: Response) => {
-    res.json(await authService.getProfile(getAuthUserId(res)));
   },
 };
