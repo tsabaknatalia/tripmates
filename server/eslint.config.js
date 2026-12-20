@@ -97,6 +97,11 @@ export default defineConfig(
             { from: { element: { type: "*" } }, allow: { to: { module: { origin: ["core", "external"] } } } },
             ...packagePolicies,
             ...layerPolicies,
+            {
+              from: { element: { types: ["service"] } },
+              disallow: { to: { element: { type: "repository", fileInternalPath: "*.mapper.ts" } } },
+              message: "Сервіси працюють з контрактами, мапери БД доступні лише репозиторіям.",
+            },
           ],
         },
       ],
