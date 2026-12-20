@@ -7,4 +7,5 @@ export { parseMoneyInput, parseOptionalMoneyInput, toMoneyInput } from "./money"
 export { applyServerErrors } from "./serverErrors";
 export { useDebouncedCallback } from "./useDebouncedCallback";
 export { useDocumentTitle } from "./useDocumentTitle";
+export { useIdempotencyKey } from "./useIdempotencyKey";
 export { useTransitionNavigate, type NavigationDirection } from "./useTransitionNavigate";
