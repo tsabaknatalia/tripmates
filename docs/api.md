@@ -8,7 +8,7 @@
 { "error": { "code": "VALIDATION_ERROR", "message": "Перевірте правильність заповнення полів", "fields": { "endDate": "Дата завершення не може бути раніше дати початку" } } }
 ```
 
-`code`: `VALIDATION_ERROR` (400), `UNAUTHORIZED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `INTERNAL_ERROR` (500). Поле `fields` є лише в помилках валідації. Ключ — шлях до поля, наприклад `shares.1.amount`. Суми передаються цілим числом копійок, дати — рядком `РРРР-ММ-ДД`.
+`code`: `VALIDATION_ERROR` (400), `UNAUTHORIZED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500). Поле `fields` є лише в помилках валідації. Ключ — шлях до поля, наприклад `shares.1.amount`. Суми передаються цілим числом копійок, дати — рядком `РРРР-ММ-ДД`.
 
 ## Повторні запити
 
@@ -20,6 +20,8 @@
 | --- | --- | --- |
 | `POST /auth/register` | `{ name, email, password }` | 201 `{ user, token }`; 400; 409 пошта зайнята |
 | `POST /auth/login` | `{ email, password }` | 200 `{ user, token }`; 400; 401 невірні дані |
+
+На `register` і `login` діє ліміт: 10 запитів з однієї IP-адреси за 15 хвилин сумарно на обидва маршрути, далі 429 `RATE_LIMITED`. Лічильник зберігається в памʼяті процесу.
 
 ## Поїздки
 
