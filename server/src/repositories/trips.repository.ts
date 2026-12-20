@@ -1,6 +1,7 @@
 import { prisma } from "../db/prisma.js";
 
 import { fromDbDate, toDbDate } from "./date.mapper.js";
+import { idempotencyRepository } from "./idempotency.repository.js";
 import { toTripDetails, toTripSummary } from "./trips.mapper.js";
 
 import type { Prisma } from "../generated/prisma/client.js";
@@ -77,13 +78,14 @@ export const tripsRepository = {
     return row ? { startDate: fromDbDate(row.startDate), endDate: fromDbDate(row.endDate) } : null;
   },
 
-  create: async (ownerId: string, input: TripInput): Promise<string> => {
-    const trip = await prisma.trip.create({
-      data: { ...toTripData(input), members: { create: { userId: ownerId, role: "owner" } } },
-      select: { id: true },
-    });
-    return trip.id;
-  },
+  create: (ownerId: string, input: TripInput, key: string | undefined): Promise<string | null> =>
+    idempotencyRepository.createWithKey({ userId: ownerId, key, resourceType: "trip" }, async (tx) => {
+      const trip = await tx.trip.create({
+        data: { ...toTripData(input), members: { create: { userId: ownerId, role: "owner" } } },
+        select: { id: true },
+      });
+      return { id: trip.id, result: trip.id };
+    }),
 
   update: async (tripId: string, input: TripInput): Promise<void> => {
     await prisma.trip.update({ where: { id: tripId }, data: toTripData(input) });

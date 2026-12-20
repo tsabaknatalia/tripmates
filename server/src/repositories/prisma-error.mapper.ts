@@ -8,6 +8,10 @@ function hasCode(error: unknown, code: string): boolean {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === code;
 }
 
+export function isUniqueViolation(error: unknown): boolean {
+  return hasCode(error, UNIQUE_VIOLATION);
+}
+
 export function rethrowAsConflict(error: unknown, messages: { unique?: string; reference?: string }): never {
   if (messages.unique !== undefined && hasCode(error, UNIQUE_VIOLATION)) {
     throw new ConflictError(messages.unique);
