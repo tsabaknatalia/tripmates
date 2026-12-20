@@ -25,6 +25,14 @@ const router = createBrowserRouter([
         children: [
           { path: "trips", lazy: () => import("@/pages/trips").then((module) => ({ Component: module.TripsPage })) },
           { path: "trips/new", lazy: () => import("@/pages/trip-new").then((module) => ({ Component: module.TripCreatePage })) },
+          {
+            path: "trips/:tripId",
+            lazy: () => import("@/pages/trip").then((module) => ({ Component: module.TripLayoutPage })),
+            children: [
+              { index: true, lazy: () => import("@/pages/trip").then((module) => ({ Component: module.TripOverviewTab })) },
+              { path: "members", lazy: () => import("@/pages/trip").then((module) => ({ Component: module.TripMembersTab })) },
+            ],
+          },
           { path: "trips/:tripId/edit", lazy: () => import("@/pages/trip-edit").then((module) => ({ Component: module.TripEditPage })) },
         ],
       },
