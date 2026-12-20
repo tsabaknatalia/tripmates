@@ -4,6 +4,7 @@ import { ROUTES } from "@/shared/config";
 import { cx } from "@/shared/lib";
 
 import styles from "./AppHeader.module.css";
+import { UserMenu } from "./UserMenu";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) => cx(styles.link, isActive && styles.active);
 
@@ -23,6 +24,7 @@ export function AppHeader() {
             Про застосунок
           </NavLink>
         </nav>
+        <UserMenu />
       </div>
     </header>
   );
