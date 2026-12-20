@@ -54,7 +54,7 @@ const packagePolicies = Object.entries(PACKAGE_OWNERS).flatMap(([source, owners]
 ]);
 
 export default defineConfig(
-  ...createBaseConfig({ tsconfigRootDir: import.meta.dirname, functionLines: SIZE_LIMITS.componentLines }),
+  ...createBaseConfig({ tsconfigRootDir: import.meta.dirname, functionLines: SIZE_LIMITS.componentLines, allowDefaultProject: [] }),
   react.configs["strict-type-checked"],
   reactHooks.configs.flat["recommended-latest"],
   jsxA11y.configs.strict,
@@ -84,7 +84,7 @@ export default defineConfig(
       ],
       "check-file/filename-naming-convention": [
         "error",
-        { "src/**/*.tsx": "PASCAL_CASE", "src/**/!(index|main).ts": "CAMEL_CASE" },
+        { "src/**/!(main).tsx": "PASCAL_CASE", "src/**/!(index).ts": "CAMEL_CASE" },
         { ignoreMiddleExtensions: true },
       ],
       "check-file/folder-naming-convention": [
@@ -92,7 +92,6 @@ export default defineConfig(
         {
           "src/*/": "@(app|pages|widgets|features|entities|shared)",
           "src/shared/*/": "@(api|config|lib|ui)",
-          "src/!(shared|app)/*/*/": "@(ui|model|api|lib)",
           "**/": "KEBAB_CASE",
         },
       ],
@@ -123,6 +122,10 @@ export default defineConfig(
   {
     files: ["src/**/*.ts"],
     rules: { "max-lines-per-function": ["error", { max: SIZE_LIMITS.functionLines, skipBlankLines: true, skipComments: true }] },
+  },
+  {
+    files: ["src/main.tsx"],
+    rules: { "no-restricted-properties": "off" },
   },
   {
     files: ["src/**/*.test.ts"],

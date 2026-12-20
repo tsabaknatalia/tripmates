@@ -49,7 +49,7 @@ const sizeRules = (functionLines) => ({
   "sonarjs/cognitive-complexity": ["error", SIZE_LIMITS.cognitiveComplexity],
 });
 
-export function createBaseConfig({ tsconfigRootDir, functionLines = SIZE_LIMITS.functionLines }) {
+export function createBaseConfig({ tsconfigRootDir, functionLines = SIZE_LIMITS.functionLines, allowDefaultProject = ["*.config.ts"] }) {
   return [
     { ignores: ["dist/**", "coverage/**", "eslint.config.js"] },
     js.configs.recommended,
@@ -59,7 +59,7 @@ export function createBaseConfig({ tsconfigRootDir, functionLines = SIZE_LIMITS.
     {
       languageOptions: {
         parserOptions: {
-          projectService: { allowDefaultProject: ["*.config.ts"] },
+          projectService: { allowDefaultProject: allowDefaultProject },
           tsconfigRootDir,
         },
       },
