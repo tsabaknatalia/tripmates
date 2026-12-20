@@ -1,6 +1,6 @@
 import { prisma } from "../db/prisma.js";
 
-import { toDbDate } from "./date.mapper.js";
+import { fromDbDate, toDbDate } from "./date.mapper.js";
 import { toTripDetails, toTripSummary } from "./trips.mapper.js";
 
 import type { Prisma } from "../generated/prisma/client.js";
@@ -72,8 +72,10 @@ export const tripsRepository = {
     return toTripDetails(row, viewerId, totals.get(tripId) ?? 0);
   },
 
-  findDateRange: (tripId: string): Promise<{ startDate: Date; endDate: Date } | null> =>
-    prisma.trip.findUnique({ where: { id: tripId }, select: { startDate: true, endDate: true } }),
+  findDateRange: async (tripId: string): Promise<{ startDate: string; endDate: string } | null> => {
+    const row = await prisma.trip.findUnique({ where: { id: tripId }, select: { startDate: true, endDate: true } });
+    return row ? { startDate: fromDbDate(row.startDate), endDate: fromDbDate(row.endDate) } : null;
+  },
 
   create: async (ownerId: string, input: TripInput): Promise<string> => {
     const trip = await prisma.trip.create({
