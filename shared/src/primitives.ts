@@ -8,7 +8,7 @@ export const idSchema = z.uuid({ error: "Некоректний ідентифі
 export const isoDateSchema = z.iso.date({ error: "Вкажіть дату у форматі РРРР-ММ-ДД" });
 
 export const amountSchema = z
-  .int({ error: "Сума має бути цілим числом копійок" })
+  .int({ error: "Вкажіть коректну суму, наприклад 250 або 99.50" })
   .positive({ error: "Сума має бути більшою за нуль" })
   .max(MAX_AMOUNT, { error: "Сума завелика" });
 

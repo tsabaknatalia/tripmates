@@ -9,7 +9,7 @@ const hasUniqueValues = (values: string[]) => new Set(values).size === values.le
 
 const shareSchema = z.object({
   userId: idSchema,
-  amount: z.int({ error: "Частка має бути цілим числом копійок" }).min(0, { error: "Частка не може бути відʼємною" }),
+  amount: z.int({ error: "Вкажіть коректну суму частки" }).min(0, { error: "Частка не може бути відʼємною" }),
 });
 
 const expenseBaseShape = {
