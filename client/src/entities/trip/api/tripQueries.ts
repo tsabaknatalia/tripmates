@@ -9,6 +9,7 @@ export const tripKeys = {
   lists: () => [...tripKeys.all, "list"] as const,
   list: (query: TripListQuery) => [...tripKeys.lists(), query] as const,
   detail: (tripId: string) => [...tripKeys.all, "detail", tripId] as const,
+  scope: (tripId: string) => [...tripKeys.all, tripId] as const,
 };
 
 export const tripDetailsQuery = (tripId: string) =>
