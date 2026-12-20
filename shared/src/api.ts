@@ -4,8 +4,11 @@ export const ERROR_CODES = [
   "FORBIDDEN",
   "NOT_FOUND",
   "CONFLICT",
+  "RATE_LIMITED",
   "INTERNAL_ERROR",
 ] as const;
+
+export const IDEMPOTENCY_HEADER = "Idempotency-Key";
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

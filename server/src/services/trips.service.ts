@@ -2,6 +2,7 @@ import { NotFoundError } from "../errors/app-error.js";
 import { tripsRepository } from "../repositories/trips.repository.js";
 
 import { accessService } from "./access.service.js";
+import { idempotencyService } from "./idempotency.service.js";
 
 import type { Paginated, TripDetails, TripInput, TripListQuery, TripSummary } from "@tripmates/shared";
 
@@ -30,10 +31,17 @@ export const tripsService = {
     return loadDetails(tripId, userId);
   },
 
-  create: async (userId: string, input: TripInput): Promise<TripDetails> => {
-    const tripId = await tripsRepository.create(userId, input);
-    return loadDetails(tripId, userId);
-  },
+  create: (userId: string, input: TripInput, key: string | undefined): Promise<TripDetails> =>
+    idempotencyService.createOnce({
+      userId,
+      key,
+      resourceType: "trip",
+      create: async () => {
+        const tripId = await tripsRepository.create(userId, input, key);
+        return tripId === null ? null : loadDetails(tripId, userId);
+      },
+      load: (tripId) => loadDetails(tripId, userId),
+    }),
 
   update: async (tripId: string, userId: string, input: TripInput): Promise<TripDetails> => {
     await accessService.requireOwner(tripId, userId);

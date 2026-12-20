@@ -40,6 +40,7 @@ const PACKAGE_OWNERS = {
   express: ["app", "route", "controller", "middleware", "http"],
   cors: ["app"],
   helmet: ["app"],
+  "express-rate-limit": ["middleware"],
   zod: ["http", "config"],
   bcryptjs: ["security"],
   jsonwebtoken: ["security"],

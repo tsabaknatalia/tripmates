@@ -1,6 +1,7 @@
 import { prisma } from "../db/prisma.js";
 
 import { fromDbDate, toDbDate } from "./date.mapper.js";
+import { idempotencyRepository } from "./idempotency.repository.js";
 
 import type { Settlement, SettlementInput } from "@tripmates/shared";
 
@@ -14,6 +15,13 @@ interface SettlementRow {
   note: string | null;
   createdById: string;
   createdAt: Date;
+}
+
+export interface SettlementWrite {
+  tripId: string;
+  createdById: string;
+  input: SettlementInput;
+  key: string | undefined;
 }
 
 function toSettlement(row: SettlementRow): Settlement {
@@ -31,8 +39,11 @@ export const settlementsRepository = {
     return row ? toSettlement(row) : null;
   },
 
-  create: async (tripId: string, createdById: string, input: SettlementInput): Promise<Settlement> =>
-    toSettlement(await prisma.settlement.create({ data: { ...input, paidOn: toDbDate(input.paidOn), tripId, createdById } })),
+  create: ({ tripId, createdById, input, key }: SettlementWrite): Promise<Settlement | null> =>
+    idempotencyRepository.createWithKey({ userId: createdById, key, resourceType: "settlement" }, async (tx) => {
+      const row = await tx.settlement.create({ data: { ...input, paidOn: toDbDate(input.paidOn), tripId, createdById } });
+      return { id: row.id, result: toSettlement(row) };
+    }),
 
   remove: async (settlementId: string): Promise<void> => {
     await prisma.settlement.delete({ where: { id: settlementId } });

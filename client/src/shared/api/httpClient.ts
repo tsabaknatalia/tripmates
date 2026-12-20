@@ -1,4 +1,6 @@
+import { IDEMPOTENCY_HEADER } from "@tripmates/shared";
 import axios from "axios";
+
 
 import { API_URL } from "@/shared/config";
 
@@ -16,6 +18,10 @@ let authBridge: AuthBridge = { getToken: () => null, onUnauthorized: () => undef
 
 export function connectAuth(bridge: AuthBridge) {
   authBridge = bridge;
+}
+
+export function idempotencyHeaders(key: string) {
+  return { headers: { [IDEMPOTENCY_HEADER]: key } };
 }
 
 export const httpClient = axios.create({ baseURL: API_URL, timeout: REQUEST_TIMEOUT_MS });

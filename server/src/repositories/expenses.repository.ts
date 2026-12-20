@@ -1,6 +1,7 @@
 import { prisma } from "../db/prisma.js";
 
 import { fromDbDate, toDbDate } from "./date.mapper.js";
+import { idempotencyRepository } from "./idempotency.repository.js";
 
 import type { Expense, ExpenseCategory, ExpenseInput, ExpenseListQuery, ExpenseShare, SplitMode } from "@tripmates/shared";
 
@@ -72,11 +73,11 @@ export const expensesRepository = {
     return row ? toExpense(row) : null;
   },
 
-  create: (write: ExpenseWrite, createdById: string): Promise<Expense> =>
-    prisma.$transaction(async (tx) => {
+  create: (write: ExpenseWrite, createdById: string, key: string | undefined): Promise<Expense | null> =>
+    idempotencyRepository.createWithKey({ userId: createdById, key, resourceType: "expense" }, async (tx) => {
       const { id } = await tx.expense.create({ data: { ...toExpenseData(write), tripId: write.tripId, createdById } });
       await tx.expenseShare.createMany({ data: toShareRows(id, write) });
-      return toExpense(await tx.expense.findUniqueOrThrow({ where: { id }, include: sharesInclude }));
+      return { id, result: toExpense(await tx.expense.findUniqueOrThrow({ where: { id }, include: sharesInclude })) };
     }),
 
   update: (expenseId: string, write: ExpenseWrite): Promise<Expense> =>

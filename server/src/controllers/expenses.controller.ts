@@ -1,6 +1,7 @@
 import { expenseInputSchema, expenseListQuerySchema } from "@tripmates/shared";
 
 import { getAuthUserId } from "../http/auth-context.js";
+import { readIdempotencyKey } from "../http/idempotency.js";
 import { expenseParamsSchema, tripParamsSchema } from "../http/params.js";
 import { parseWith } from "../http/parse.js";
 import { expensesService } from "../services/expenses.service.js";
@@ -22,7 +23,8 @@ export const expensesController = {
   create: async (req: Request, res: Response) => {
     const { tripId } = parseWith(tripParamsSchema, req.params);
     const input = parseWith(expenseInputSchema, req.body);
-    res.status(201).json(await expensesService.create(tripId, getAuthUserId(res), input));
+    const created = await expensesService.create({ tripId, userId: getAuthUserId(res), input, key: readIdempotencyKey(req) });
+    res.status(201).json(created);
   },
 
   update: async (req: Request, res: Response) => {
