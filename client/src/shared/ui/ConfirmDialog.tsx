@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 
 import { Button } from "./Button";
+import { FormAlert } from "./FormAlert";
 import styles from "./Layout.module.css";
 
 interface ConfirmDialogProps {
@@ -9,11 +10,13 @@ interface ConfirmDialogProps {
   description: string;
   confirmLabel: string;
   isPending?: boolean;
+  errorMessage?: string | undefined;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-export function ConfirmDialog({ isOpen, title, description, confirmLabel, isPending = false, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog(props: ConfirmDialogProps) {
+  const { isOpen, title, description, confirmLabel, isPending = false, errorMessage, onConfirm, onCancel } = props;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -36,6 +39,7 @@ export function ConfirmDialog({ isOpen, title, description, confirmLabel, isPend
       <p id={descriptionId} className={styles.dialogText}>
         {description}
       </p>
+      <FormAlert message={errorMessage} />
       <div className={styles.dialogActions}>
         <Button variant="secondary" onClick={onCancel} disabled={isPending}>
           Скасувати
