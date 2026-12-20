@@ -27,7 +27,7 @@ export const tripInputSchema = z
     startDate: isoDateSchema,
     endDate: isoDateSchema,
     budget: z
-      .int({ error: "Бюджет має бути цілим числом копійок" })
+      .int({ error: "Вкажіть коректний бюджет, наприклад 15000 або 15000.50" })
       .min(0, { error: "Бюджет не може бути відʼємним" })
       .max(MAX_AMOUNT, { error: "Бюджет завеликий" })
       .nullable(),
