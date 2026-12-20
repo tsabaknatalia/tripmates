@@ -7,6 +7,8 @@ export { ConfirmDialog } from "./ConfirmDialog";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
 export { FormAlert } from "./FormAlert";
+export { FieldGroup, Form, FormActions, FormRow } from "./FormLayout";
+export { FormPanel } from "./FormPanel";
 export { Loader } from "./Loader";
 export { PageHeader } from "./PageHeader";
 export { Pagination } from "./Pagination";
