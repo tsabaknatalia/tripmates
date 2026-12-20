@@ -1,6 +1,7 @@
 import { settlementInputSchema } from "@tripmates/shared";
 
 import { getAuthUserId } from "../http/auth-context.js";
+import { readIdempotencyKey } from "../http/idempotency.js";
 import { settlementParamsSchema, tripParamsSchema } from "../http/params.js";
 import { parseWith } from "../http/parse.js";
 import { balancesService } from "../services/balances.service.js";
@@ -17,7 +18,8 @@ export const settlementsController = {
   create: async (req: Request, res: Response) => {
     const { tripId } = parseWith(tripParamsSchema, req.params);
     const input = parseWith(settlementInputSchema, req.body);
-    res.status(201).json(await settlementsService.create(tripId, getAuthUserId(res), input));
+    const created = await settlementsService.create({ tripId, createdById: getAuthUserId(res), input, key: readIdempotencyKey(req) });
+    res.status(201).json(created);
   },
 
   remove: async (req: Request, res: Response) => {
