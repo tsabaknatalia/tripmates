@@ -37,11 +37,6 @@ export const membersRepository = {
     return rows.map((row) => row.userId);
   },
 
-  list: async (tripId: string): Promise<Member[]> => {
-    const rows = await prisma.tripMember.findMany({ where: { tripId }, include: memberInclude, orderBy: { joinedAt: "asc" } });
-    return rows.map(toMember);
-  },
-
   add: async (tripId: string, userId: string): Promise<Member> => {
     try {
       return toMember(await prisma.tripMember.create({ data: { tripId, userId, role: "member" }, include: memberInclude }));

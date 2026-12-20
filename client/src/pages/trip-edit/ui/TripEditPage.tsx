@@ -1,14 +1,14 @@
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 
 import { useTripQuery } from "@/entities/trip";
 import { TripForm, toTripFormValues } from "@/features/trip-editor";
 import { ROUTES } from "@/shared/config";
-import { useDocumentTitle } from "@/shared/lib";
+import { useDocumentTitle, useTransitionNavigate } from "@/shared/lib";
 import { Card, EmptyState, ErrorState, Loader, PageHeader } from "@/shared/ui";
 
 export function TripEditPage() {
   const { tripId = "" } = useParams();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const { data: trip, error, isPending, refetch } = useTripQuery(tripId);
   useDocumentTitle(trip ? `Редагування: ${trip.title}` : "Редагування поїздки");
 
@@ -25,7 +25,7 @@ export function TripEditPage() {
     <>
       <PageHeader title="Редагування поїздки" subtitle={trip.title} />
       <Card>
-        <TripForm tripId={trip.id} initialValues={toTripFormValues(trip)} onCancel={() => void navigate(ROUTES.trip(trip.id))} />
+        <TripForm tripId={trip.id} initialValues={toTripFormValues(trip)} onCancel={() => void navigate(ROUTES.trip(trip.id), { direction: "back" })} />
       </Card>
     </>
   );

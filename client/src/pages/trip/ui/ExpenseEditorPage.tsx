@@ -1,10 +1,10 @@
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 
 import { useExpenseQuery } from "@/entities/expense";
 import { selectSessionUser, useSessionStore } from "@/entities/session";
 import { ExpenseForm, toExpenseFormValues } from "@/features/expense-editor";
 import { ROUTES } from "@/shared/config";
-import { todayIso } from "@/shared/lib";
+import { todayIso, useTransitionNavigate } from "@/shared/lib";
 import { Card, ErrorState, Loader } from "@/shared/ui";
 
 import { useRouteTrip } from "../model/useRouteTrip";
@@ -12,7 +12,7 @@ import { useRouteTrip } from "../model/useRouteTrip";
 import type { Expense, TripDetails } from "@tripmates/shared";
 
 function EditorCard({ trip, expense }: { trip: TripDetails; expense?: Expense }) {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const viewer = useSessionStore(selectSessionUser);
   const initialValues = toExpenseFormValues({ expense, members: trip.members, viewerId: viewer?.id ?? "", today: todayIso() });
   return (
@@ -22,7 +22,7 @@ function EditorCard({ trip, expense }: { trip: TripDetails; expense?: Expense })
         trip={trip}
         expenseId={expense?.id}
         initialValues={initialValues}
-        onCancel={() => void navigate(ROUTES.tripExpenses(trip.id))}
+        onCancel={() => void navigate(ROUTES.tripExpenses(trip.id), { direction: "back" })}
       />
     </Card>
   );

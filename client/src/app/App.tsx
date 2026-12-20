@@ -7,6 +7,7 @@ import { AppRouter } from "./routing/AppRouter";
 
 import "./styles/tokens.css";
 import "./styles/global.css";
+import "./styles/motion.css";
 
 connectSession();
 

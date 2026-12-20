@@ -1,4 +1,4 @@
-import { NotFoundError, UnauthorizedError } from "../errors/app-error.js";
+import { UnauthorizedError } from "../errors/app-error.js";
 import { usersRepository } from "../repositories/users.repository.js";
 import { hashPassword, verifyPassword } from "../security/password.js";
 import { signAccessToken } from "../security/token.js";
@@ -23,13 +23,5 @@ export const authService = {
       throw new UnauthorizedError("Невірна пошта або пароль");
     }
     return issueSession({ id: credentials.id, name: credentials.name, email: credentials.email });
-  },
-
-  getProfile: async (userId: string): Promise<AuthUser> => {
-    const user = await usersRepository.findById(userId);
-    if (!user) {
-      throw new NotFoundError("Користувача не знайдено");
-    }
-    return user;
   },
 };

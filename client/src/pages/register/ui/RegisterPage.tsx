@@ -12,7 +12,7 @@ export function RegisterPage() {
       title="Створення акаунта"
       footer={
         <p>
-          Уже маєте акаунт? <Link to={ROUTES.login}>Увійдіть</Link>
+          Уже маєте акаунт? <Link to={ROUTES.login} viewTransition>Увійдіть</Link>
         </p>
       }
     >

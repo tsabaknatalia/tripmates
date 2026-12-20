@@ -40,10 +40,43 @@
   background: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.98);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    overlay 200ms ease allow-discrete,
+    display 200ms ease allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
 }
 
 .dialog::backdrop {
+  background: rgb(15 23 42 / 0%);
+  transition:
+    background-color 200ms ease,
+    overlay 200ms ease allow-discrete,
+    display 200ms ease allow-discrete;
+}
+
+.dialog[open]::backdrop {
   background: rgb(15 23 42 / 55%);
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    background: rgb(15 23 42 / 0%);
+  }
 }
 
 .dialogTitle {

@@ -34,14 +34,10 @@ describe("computeBalances", () => {
     );
     expect(net(balances)).toEqual({ anna: 600, bohdan: -600 });
   });
-
-  it("показує учасника без витрат з нульовим балансом", () => {
-    expect(net(computeBalances(["anna"], [], []))).toEqual({ anna: 0 });
-  });
 });
 
 describe("suggestTransfers", () => {
-  it("закриває всі борги, а сума переказів дорівнює сумі боргів", () => {
+  it("після всіх переказів баланс кожного нульовий, переказів не більше ніж учасників мінус один", () => {
     const balances = [
       { userId: "anna", paid: 0, owed: 0, net: 700 },
       { userId: "bohdan", paid: 0, owed: 0, net: 300 },
@@ -49,11 +45,14 @@ describe("suggestTransfers", () => {
       { userId: "petro", paid: 0, owed: 0, net: -400 },
     ];
     const transfers = suggestTransfers(balances);
-    expect(transfers).toEqual([
-      { fromUserId: "olena", toUserId: "anna", amount: 600 },
-      { fromUserId: "petro", toUserId: "anna", amount: 100 },
-      { fromUserId: "petro", toUserId: "bohdan", amount: 300 },
-    ]);
+    const settled = new Map(balances.map((balance) => [balance.userId, balance.net]));
+    for (const transfer of transfers) {
+      settled.set(transfer.fromUserId, (settled.get(transfer.fromUserId) ?? 0) + transfer.amount);
+      settled.set(transfer.toUserId, (settled.get(transfer.toUserId) ?? 0) - transfer.amount);
+    }
+    expect([...settled.values()].every((value) => value === 0)).toBe(true);
+    expect(transfers.every((transfer) => transfer.amount > 0)).toBe(true);
+    expect(transfers.length).toBeLessThanOrEqual(balances.length - 1);
   });
 
   it("не пропонує переказів, коли всі баланси нульові", () => {

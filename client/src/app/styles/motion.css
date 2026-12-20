@@ -1,0 +1,151 @@
+:root {
+  --motion-page: 420ms;
+  --motion-tab: 280ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-group(page-content) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+
+::view-transition-old(page-content) {
+  animation: page-turn-out var(--motion-page) var(--motion-ease) both;
+  transform-origin: left center;
+}
+
+::view-transition-new(page-content) {
+  animation: page-turn-in var(--motion-page) var(--motion-ease) both;
+  transform-origin: right center;
+}
+
+:root[data-nav-direction="back"]::view-transition-old(page-content) {
+  animation-name: page-turn-back-out;
+  transform-origin: right center;
+}
+
+:root[data-nav-direction="back"]::view-transition-new(page-content) {
+  animation-name: page-turn-back-in;
+  transform-origin: left center;
+}
+
+::view-transition-old(trip-tab) {
+  animation: slide-out-to-left var(--motion-tab) var(--motion-ease) both;
+}
+
+::view-transition-new(trip-tab) {
+  animation: slide-in-from-right var(--motion-tab) var(--motion-ease) both;
+}
+
+:root[data-nav-direction="back"]::view-transition-old(trip-tab) {
+  animation-name: slide-out-to-right;
+}
+
+:root[data-nav-direction="back"]::view-transition-new(trip-tab) {
+  animation-name: slide-in-from-left;
+}
+
+@keyframes page-turn-out {
+  to {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(-16deg) translateX(-4%);
+  }
+}
+
+@keyframes page-turn-in {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(16deg) translateX(4%);
+  }
+}
+
+@keyframes page-turn-back-out {
+  to {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(16deg) translateX(4%);
+  }
+}
+
+@keyframes page-turn-back-in {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(-16deg) translateX(-4%);
+  }
+}
+
+@keyframes slide-out-to-left {
+  to {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+}
+
+@keyframes slide-out-to-right {
+  to {
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+}
+
+@keyframes slide-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.motion-stagger > * {
+  animation: rise-in 360ms var(--motion-ease) both;
+}
+
+.motion-stagger > :nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.motion-stagger > :nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.motion-stagger > :nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.motion-stagger > :nth-child(5) {
+  animation-delay: 160ms;
+}
+
+.motion-stagger > :nth-child(n + 6) {
+  animation-delay: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .motion-stagger > * {
+    animation: none;
+  }
+}

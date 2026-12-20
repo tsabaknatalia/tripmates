@@ -17,7 +17,7 @@ export function TripCard({ trip }: { trip: TripSummary }) {
     <Card as="article" className={styles.card}>
       <div className={styles.top}>
         <h2 className={styles.title}>
-          <Link className={styles.link} to={ROUTES.trip(trip.id)}>
+          <Link className={styles.link} to={ROUTES.trip(trip.id)} viewTransition>
             {trip.title}
           </Link>
         </h2>

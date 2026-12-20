@@ -22,11 +22,6 @@ function assertCanRemove(actorRole: MemberRole, targetRole: MemberRole, isSelf: 
 }
 
 export const membersService = {
-  list: async (tripId: string, userId: string): Promise<Member[]> => {
-    await accessService.requireMember(tripId, userId);
-    return membersRepository.list(tripId);
-  },
-
   invite: async (tripId: string, userId: string, email: string): Promise<Member> => {
     await accessService.requireOwner(tripId, userId);
     const invitee = await usersRepository.findByEmail(email);

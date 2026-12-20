@@ -6,7 +6,7 @@ import { selectSessionUser, useSessionStore } from "@/entities/session";
 import { DeleteExpenseButton } from "@/features/expense-delete";
 import { ExpenseFilters } from "@/features/expense-filters";
 import { ROUTES } from "@/shared/config";
-import { canModifyRecord, formatMoney } from "@/shared/lib";
+import { canModifyRecord, cx, formatMoney } from "@/shared/lib";
 import { ButtonLink, Card, EmptyState, ErrorState, Skeleton } from "@/shared/ui";
 
 import styles from "./ExpenseList.module.css";
@@ -36,7 +36,7 @@ function ExpenseItems({ expenses, trip }: { expenses: Expense[]; trip: TripDetai
       <p className={styles.total} role="status">
         Разом: {formatMoney(total, trip.currency)} ({expenses.length})
       </p>
-      <ul className={styles.list}>
+      <ul className={cx(styles.list, "motion-stagger")}>
         {expenses.map((expense) => (
           <li key={expense.id}>
             <ExpenseRow

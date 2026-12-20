@@ -1,7 +1,7 @@
 import { createMemberLookup } from "@/entities/member";
 import { BalanceTable, useBalancesQuery } from "@/entities/settlement";
 import { SettlementForm } from "@/features/settlement-create";
-import { formatMoney } from "@/shared/lib";
+import { cx, formatMoney } from "@/shared/lib";
 import { Card, ErrorState, Skeleton } from "@/shared/ui";
 
 import styles from "./BalanceBoard.module.css";
@@ -21,7 +21,7 @@ export function BalanceBoard({ trip }: { trip: TripDetails }) {
     return <ErrorState error={error} onRetry={() => void refetch()} />;
   }
   return (
-    <div className={styles.layout}>
+    <div className={cx(styles.layout, "motion-stagger")}>
       <Card as="section" className={styles.wide} aria-labelledby="balances-heading">
         <h2 id="balances-heading" className={styles.heading}>
           Баланси учасників

@@ -15,7 +15,7 @@ function TripGrid({ data, isFetching }: { data: Paginated<TripSummary>; isFetchi
       <p className={styles.summary} role="status">
         Знайдено поїздок: {data.total}
       </p>
-      <ul className={cx(styles.grid, isFetching && styles.fetching)} aria-busy={isFetching}>
+      <ul className={cx(styles.grid, "motion-stagger", isFetching && styles.fetching)} aria-busy={isFetching}>
         {data.items.map((trip) => (
           <li key={trip.id}>
             <TripCard trip={trip} />
