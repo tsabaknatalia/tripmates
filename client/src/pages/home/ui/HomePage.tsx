@@ -1,5 +1,5 @@
 import { ROUTES } from "@/shared/config";
-import { useDocumentTitle } from "@/shared/lib";
+import { cx, useDocumentTitle } from "@/shared/lib";
 import { ButtonLink, Card } from "@/shared/ui";
 
 import styles from "./HomePage.module.css";
@@ -28,7 +28,7 @@ export function HomePage() {
           </ButtonLink>
         </div>
       </section>
-      <ul className={styles.features} aria-label="Можливості">
+      <ul className={cx(styles.features, "motion-stagger")} aria-label="Можливості">
         {FEATURES.map((feature) => (
           <li key={feature.title}>
             <Card as="article">

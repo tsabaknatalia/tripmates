@@ -1,5 +1,5 @@
 import { describeCountdown } from "@/entities/trip";
-import { formatDateRange, formatMoney, todayIso } from "@/shared/lib";
+import { cx, formatDateRange, formatMoney, todayIso } from "@/shared/lib";
 import { Card, ProgressBar } from "@/shared/ui";
 
 import styles from "./TripOverview.module.css";
@@ -29,7 +29,7 @@ function BudgetCard({ trip }: { trip: TripDetails }) {
 
 export function TripOverview({ trip }: { trip: TripDetails }) {
   return (
-    <div className={styles.grid}>
+    <div className={cx(styles.grid, "motion-stagger")}>
       <Card>
         <p className={styles.label}>Відлік</p>
         <p className={styles.value}>{describeCountdown({ ...trip, today: todayIso() })}</p>
