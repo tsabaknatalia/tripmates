@@ -12,7 +12,7 @@ export function LoginPage() {
       title="Вхід до TripMates"
       footer={
         <p>
-          Ще немає акаунта? <Link to={ROUTES.register}>Зареєструйтеся</Link>
+          Ще немає акаунта? <Link to={ROUTES.register} viewTransition>Зареєструйтеся</Link>
         </p>
       }
     >

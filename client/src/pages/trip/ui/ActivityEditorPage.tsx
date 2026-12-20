@@ -1,9 +1,9 @@
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 
 import { useActivityQuery } from "@/entities/activity";
 import { ActivityForm, toActivityFormValues } from "@/features/activity-editor";
 import { ROUTES } from "@/shared/config";
-import { todayIso } from "@/shared/lib";
+import { todayIso, useTransitionNavigate } from "@/shared/lib";
 import { Card, ErrorState, Loader } from "@/shared/ui";
 
 import { useRouteTrip } from "../model/useRouteTrip";
@@ -16,7 +16,7 @@ function defaultDate(trip: TripDetails): string {
 }
 
 function EditorCard({ trip, activity }: { trip: TripDetails; activity?: Activity }) {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   return (
     <Card as="section" aria-labelledby="activity-editor-title">
       <h2 id="activity-editor-title">{activity ? "Редагування пункту плану" : "Новий пункт плану"}</h2>
@@ -24,7 +24,7 @@ function EditorCard({ trip, activity }: { trip: TripDetails; activity?: Activity
         trip={trip}
         activityId={activity?.id}
         initialValues={toActivityFormValues(activity, defaultDate(trip))}
-        onCancel={() => void navigate(ROUTES.tripPlan(trip.id))}
+        onCancel={() => void navigate(ROUTES.tripPlan(trip.id), { direction: "back" })}
       />
     </Card>
   );

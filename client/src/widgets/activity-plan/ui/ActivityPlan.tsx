@@ -2,7 +2,7 @@ import { ActivityItem, groupByDate, useActivitiesQuery, type ActivityDay } from 
 import { selectSessionUser, useSessionStore } from "@/entities/session";
 import { DeleteActivityButton } from "@/features/activity-delete";
 import { ROUTES } from "@/shared/config";
-import { canModifyRecord, formatDate } from "@/shared/lib";
+import { canModifyRecord, cx, formatDate } from "@/shared/lib";
 import { ButtonLink, Card, EmptyState, ErrorState, Skeleton } from "@/shared/ui";
 
 import styles from "./ActivityPlan.module.css";
@@ -53,7 +53,7 @@ export function ActivityPlan({ trip }: { trip: TripDetails }) {
   return (
     <>
       <div className={styles.toolbar}>{addLink}</div>
-      <div className={styles.days}>
+      <div className={cx(styles.days, "motion-stagger")}>
         {groupByDate(data).map((day) => (
           <PlanDay key={day.date} day={day} trip={trip} viewerId={viewer?.id} />
         ))}

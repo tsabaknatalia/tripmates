@@ -21,6 +21,7 @@
 }
 
 .alert {
+  animation: alert-in 200ms ease both;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--color-danger-bg);
@@ -51,6 +52,13 @@
   background: linear-gradient(90deg, var(--color-surface-muted) 25%, var(--color-border) 50%, var(--color-surface-muted) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
 }
 
 @keyframes spin {

@@ -1,7 +1,8 @@
-import { useLocation, useNavigate } from "react-router";
+import { useLocation } from "react-router";
 
 import { sessionApi, useSessionStore } from "@/entities/session";
 import { ROUTES } from "@/shared/config";
+import { useTransitionNavigate } from "@/shared/lib";
 
 import type { LoginInput } from "@tripmates/shared";
 
@@ -13,7 +14,7 @@ function redirectTarget(state: unknown): string {
 }
 
 export function useLogin() {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const location = useLocation();
   const setSession = useSessionStore((state) => state.setSession);
 
