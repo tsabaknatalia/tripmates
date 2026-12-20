@@ -1,9 +1,9 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { memberApi } from "@/entities/member";
 import { tripKeys } from "@/entities/trip";
 import { ROUTES } from "@/shared/config";
+import { useTransitionNavigate } from "@/shared/lib";
 import { ConfirmActionButton } from "@/shared/ui";
 
 import type { Member } from "@tripmates/shared";
@@ -16,14 +16,14 @@ interface RemoveMemberButtonProps {
 
 export function RemoveMemberButton({ tripId, member, isSelf }: RemoveMemberButtonProps) {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
 
   const removeMember = async () => {
     await memberApi.remove(tripId, member.userId);
     if (isSelf) {
       queryClient.removeQueries({ queryKey: tripKeys.detail(tripId) });
       await queryClient.invalidateQueries({ queryKey: tripKeys.lists() });
-      await navigate(ROUTES.trips, { replace: true });
+      await navigate(ROUTES.trips, { replace: true, direction: "back" });
       return;
     }
     await queryClient.invalidateQueries({ queryKey: tripKeys.detail(tripId) });

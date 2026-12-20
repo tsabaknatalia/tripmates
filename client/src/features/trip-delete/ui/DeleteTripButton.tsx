@@ -1,19 +1,19 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { tripApi, tripKeys } from "@/entities/trip";
 import { ROUTES } from "@/shared/config";
+import { useTransitionNavigate } from "@/shared/lib";
 import { ConfirmActionButton } from "@/shared/ui";
 
 export function DeleteTripButton({ tripId, title }: { tripId: string; title: string }) {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
 
   const removeTrip = async () => {
     await tripApi.remove(tripId);
     queryClient.removeQueries({ queryKey: tripKeys.detail(tripId) });
     await queryClient.invalidateQueries({ queryKey: tripKeys.lists() });
-    await navigate(ROUTES.trips, { replace: true });
+    await navigate(ROUTES.trips, { replace: true, direction: "back" });
   };
 
   return (
