@@ -5,8 +5,10 @@ import { Loader } from "@/shared/ui";
 import { AppHeader } from "@/widgets/app-header";
 
 import styles from "./RootLayout.module.css";
+import { useNavigationDirection } from "./useNavigationDirection";
 
 export function RootLayout() {
+  useNavigationDirection();
   return (
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main">
