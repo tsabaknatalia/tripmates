@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginInput } from "@tripmates/shared";
 import { useForm } from "react-hook-form";
 
-import { applyServerErrors } from "@/shared/lib";
+import { applyServerErrors, bindField } from "@/shared/lib";
 import { Button, Form, FormAlert, TextField } from "@/shared/ui";
 
 import { useLogin } from "../model/useLogin";
@@ -24,6 +24,8 @@ export function LoginForm() {
     defaultValues: { email: "", password: "" },
   });
 
+  const field = bindField(register, errors);
+
   const onSubmit = handleSubmit(async (values) => {
     try {
       await login(values);
@@ -35,14 +37,13 @@ export function LoginForm() {
   return (
     <Form onSubmit={(event) => void onSubmit(event)} aria-label="Вхід">
       <FormAlert message={errors.root?.server?.message} />
-      <TextField label="Електронна пошта" type="email" autoComplete="email" required error={errors.email?.message} {...register("email")} />
+      <TextField label="Електронна пошта" type="email" autoComplete="email" required {...field("email")} />
       <TextField
         label="Пароль"
         type="password"
         autoComplete="current-password"
         required
-        error={errors.password?.message}
-        {...register("password")}
+        {...field("password")}
       />
       <Button type="submit" isFullWidth isLoading={isSubmitting}>
         Увійти
