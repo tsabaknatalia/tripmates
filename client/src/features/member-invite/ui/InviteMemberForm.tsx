@@ -9,6 +9,8 @@ import { tripKeys } from "@/entities/trip";
 import { applyServerErrors, bindField } from "@/shared/lib";
 import { Button, Form, FormActions, FormAlert, TextField } from "@/shared/ui";
 
+import styles from "./InviteMemberForm.module.css";
+
 import type { z } from "zod";
 
 export function InviteMemberForm({ tripId }: { tripId: string }) {
@@ -39,7 +41,7 @@ export function InviteMemberForm({ tripId }: { tripId: string }) {
     <Form onSubmit={(event) => void onSubmit(event)} aria-label="Запросити учасника">
       <FormAlert message={formState.errors.root?.server?.message} />
       <TextField label="Пошта зареєстрованого користувача" type="email" autoComplete="off" required {...field("email")} />
-      <p role="status" aria-live="polite">
+      <p role="status" aria-live="polite" className={styles.notice}>
         {notice}
       </p>
       <FormActions>

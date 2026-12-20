@@ -74,7 +74,7 @@ export default defineConfig(
           default: "disallow",
           checkAllOrigins: true,
           checkUnknownLocals: true,
-          message: "Порушено межі FSD: {{ from.element.types.[0] }} не може імпортувати цей модуль. Імпорт між слайсами — лише через index.ts.",
+          message: "Порушено межі FSD: {{ from.element.types.[0] }} не може імпортувати цей модуль. Імпорт між слайсами - лише через index.ts.",
           policies: [
             { from: { element: { type: "*" } }, allow: { to: { module: { origin: ["core", "external"] } } } },
             ...packagePolicies,
