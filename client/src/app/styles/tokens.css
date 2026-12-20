@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#f6f8fa, #0b1220);
+  --color-surface: light-dark(#ffffff, #121b2d);
+  --color-surface-muted: light-dark(#eef2f6, #1c2740);
+  --color-border: light-dark(#dde3ea, #26334d);
+  --color-border-strong: light-dark(#a7b2c1, #4a5a78);
+  --color-text: light-dark(#0f172a, #e5ebf3);
+  --color-text-muted: light-dark(#4b5568, #a6b2c4);
+
+  --color-primary: light-dark(#0f766e, #2dd4bf);
+  --color-primary-hover: light-dark(#0d6660, #5eead4);
+  --color-primary-active: light-dark(#0b5550, #99f6e4);
+  --color-primary-text: light-dark(#0f766e, #5eead4);
+  --color-on-primary: light-dark(#ffffff, #042f2e);
+  --color-accent: light-dark(#b45309, #fbbf24);
+
+  --color-danger: light-dark(#b91c1c, #f87171);
+  --color-danger-hover: light-dark(#991b1b, #fca5a5);
+  --color-danger-bg: light-dark(#fdecec, #3b1717);
+  --color-danger-text: light-dark(#a51b1b, #fca5a5);
+  --color-success-bg: light-dark(#e3f6ec, #12321f);
+  --color-success-text: light-dark(#166534, #86efac);
+  --color-warning-bg: light-dark(#fdf3dc, #3a2a0b);
+  --color-warning-text: light-dark(#92400e, #fcd34d);
+  --color-info-bg: light-dark(#e0effd, #10284a);
+  --color-info-text: light-dark(#1e4f8c, #93c5fd);
+
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 8%);
+  --shadow-lg: 0 20px 40px rgb(15 23 42 / 25%);
+  --transition: 150ms ease;
+  --content-width: 72rem;
+  --focus-ring: 3px solid var(--color-accent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+  }
+}
