@@ -14,6 +14,7 @@ export { PageHeader } from "./PageHeader";
 export { Pagination } from "./Pagination";
 export { ProgressBar } from "./ProgressBar";
 export { SelectField, type SelectOption } from "./SelectField";
+export { toSelectOptions } from "./selectOptions";
 export { Skeleton } from "./Skeleton";
 export { TextAreaField } from "./TextAreaField";
 export { TextField } from "./TextField";
