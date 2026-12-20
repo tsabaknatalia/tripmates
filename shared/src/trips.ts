@@ -72,7 +72,6 @@ export interface TripSummary {
 
 export interface TripDetails extends TripSummary {
   description: string | null;
-  ownerId: string;
   members: Member[];
   createdAt: string;
   updatedAt: string;

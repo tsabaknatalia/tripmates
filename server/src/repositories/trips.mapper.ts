@@ -43,12 +43,10 @@ export function toTripSummary(row: TripRow, extras: SummaryExtras): TripSummary 
 
 export function toTripDetails(row: TripDetailsRow, viewerId: string, totalSpent: number): TripDetails {
   const members = row.members.map(toMember);
-  const owner = members.find((member) => member.role === "owner");
   const myRole = members.find((member) => member.userId === viewerId)?.role ?? "member";
   return {
     ...toTripSummary(row, { memberCount: members.length, totalSpent, myRole }),
     description: row.description,
-    ownerId: owner?.userId ?? "",
     members,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
