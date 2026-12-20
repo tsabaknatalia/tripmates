@@ -82,6 +82,7 @@ export function createBaseConfig({ tsconfigRootDir, functionLines = SIZE_LIMITS.
         "@typescript-eslint/consistent-type-definitions": ["error", "interface"],
         "@typescript-eslint/explicit-module-boundary-types": "off",
         "@typescript-eslint/switch-exhaustiveness-check": "error",
+        "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
         "@typescript-eslint/no-magic-numbers": "off",
         "@eslint-community/eslint-comments/require-description": ["error", { ignore: [] }],
         "@eslint-community/eslint-comments/no-unlimited-disable": "error",
