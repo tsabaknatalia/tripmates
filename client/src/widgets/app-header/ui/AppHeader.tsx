@@ -25,8 +25,10 @@ export function AppHeader() {
             Про застосунок
           </NavLink>
         </nav>
-        <ThemeToggle />
-        <UserMenu />
+        <div className={styles.toolbar}>
+          <ThemeToggle />
+          <UserMenu />
+        </div>
       </div>
     </header>
   );
