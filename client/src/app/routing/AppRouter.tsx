@@ -4,7 +4,7 @@ import { RouterProvider } from "react-router/dom";
 import { RootLayout } from "../layouts/RootLayout";
 
 import { RouteErrorPage } from "./RouteErrorPage";
-import { GuestOnly } from "./RouteGuards";
+import { GuestOnly, RequireAuth } from "./RouteGuards";
 
 const router = createBrowserRouter([
   {
@@ -18,6 +18,14 @@ const router = createBrowserRouter([
         children: [
           { path: "login", lazy: () => import("@/pages/login").then((module) => ({ Component: module.LoginPage })) },
           { path: "register", lazy: () => import("@/pages/register").then((module) => ({ Component: module.RegisterPage })) },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: "trips", lazy: () => import("@/pages/trips").then((module) => ({ Component: module.TripsPage })) },
+          { path: "trips/new", lazy: () => import("@/pages/trip-new").then((module) => ({ Component: module.TripCreatePage })) },
+          { path: "trips/:tripId/edit", lazy: () => import("@/pages/trip-edit").then((module) => ({ Component: module.TripEditPage })) },
         ],
       },
       { path: "*", lazy: () => import("@/pages/not-found").then((module) => ({ Component: module.NotFoundPage })) },
