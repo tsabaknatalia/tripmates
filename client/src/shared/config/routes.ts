@@ -1,0 +1,18 @@
+export const ROUTES = {
+  home: "/",
+  about: "/about",
+  login: "/login",
+  register: "/register",
+  trips: "/trips",
+  tripNew: "/trips/new",
+  trip: (tripId: string) => `/trips/${tripId}`,
+  tripEdit: (tripId: string) => `/trips/${tripId}/edit`,
+  tripPlan: (tripId: string) => `/trips/${tripId}/plan`,
+  activityNew: (tripId: string) => `/trips/${tripId}/plan/new`,
+  activityEdit: (tripId: string, activityId: string) => `/trips/${tripId}/plan/${activityId}/edit`,
+  tripExpenses: (tripId: string) => `/trips/${tripId}/expenses`,
+  expenseNew: (tripId: string) => `/trips/${tripId}/expenses/new`,
+  expenseEdit: (tripId: string, expenseId: string) => `/trips/${tripId}/expenses/${expenseId}/edit`,
+  tripBalances: (tripId: string) => `/trips/${tripId}/balances`,
+  tripMembers: (tripId: string) => `/trips/${tripId}/members`,
+} as const;
