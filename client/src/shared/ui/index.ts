@@ -3,6 +3,7 @@ export { Button } from "./Button";
 export { ButtonLink } from "./ButtonLink";
 export { Card } from "./Card";
 export { Checkbox } from "./Checkbox";
+export { ConfirmActionButton } from "./ConfirmActionButton";
 export { ConfirmDialog } from "./ConfirmDialog";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
