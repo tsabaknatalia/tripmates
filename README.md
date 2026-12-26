@@ -2,9 +2,9 @@
 
 Вебзастосунок для планування спільних подорожей та обліку спільних витрат учасників. Рівень складності - A: клієнт React + TypeScript, власний REST API на Node.js, база даних PostgreSQL, автентифікація JWT.
 
-- Розгорнутий застосунок: _додати посилання після деплою_
-- API: _додати посилання після деплою_
-- Макет Figma: _додати посилання_
+- Розгорнутий застосунок: https://tripmates-sage.vercel.app
+- API: https://tripmates-api-54ra.onrender.com/api
+- Макет Figma: https://www.figma.com/design/aji59rDPFNEzzMbOsSJ6yY/TripMates?node-id=1-434
 
 ## Можливості
 
