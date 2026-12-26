@@ -14,8 +14,8 @@ export const TRIP_STATUS_TONES: Record<TripStatus, BadgeTone> = {
 };
 
 export const CURRENCY_LABELS: Record<Currency, string> = {
-  UAH: "Гривня (₴)",
-  EUR: "Євро (€)",
-  USD: "Долар США ($)",
-  PLN: "Злотий (zł)",
+  UAH: "Гривня",
+  EUR: "Євро",
+  USD: "Долар США",
+  PLN: "Злотий",
 };

@@ -23,7 +23,7 @@ export function ExpenseRow({ expense, currency, payerName, actions }: ExpenseRow
       <p className={styles.meta}>
         <Badge>{EXPENSE_CATEGORY_LABELS[expense.category]}</Badge>
         <span>{formatDate(expense.spentOn)}</span>
-        <span>Платив(ла): {payerName}</span>
+        <span>Платник: {payerName}</span>
         <span>Ділиться на {expense.shares.length}</span>
       </p>
       {actions ? <div className={styles.actions}>{actions}</div> : null}
