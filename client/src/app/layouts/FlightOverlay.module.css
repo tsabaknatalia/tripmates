@@ -1,0 +1,88 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  view-transition-name: flight;
+}
+
+.flight {
+  position: absolute;
+  top: 38%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 70vw;
+  animation: fly var(--motion-page) var(--motion-ease) both;
+}
+
+.trail {
+  flex: 1;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--color-primary));
+}
+
+.plane {
+  flex: none;
+  width: clamp(3rem, 8vw, 5.5rem);
+  color: var(--color-primary);
+  filter: drop-shadow(0 0.75rem 0.5rem rgb(0 0 0 / 20%));
+}
+
+.cloud {
+  position: absolute;
+  right: 4rem;
+  width: 45vw;
+  height: 14rem;
+  background:
+    radial-gradient(closest-side at 25% 60%, var(--color-surface), transparent),
+    radial-gradient(closest-side at 55% 40%, var(--color-surface), transparent),
+    radial-gradient(closest-side at 80% 65%, var(--color-surface), transparent);
+  opacity: 0.85;
+}
+
+:global(:root[data-nav-direction="back"]) .flight {
+  flex-direction: row-reverse;
+  animation-name: fly-back;
+}
+
+:global(:root[data-nav-direction="back"]) .trail {
+  background: linear-gradient(270deg, transparent, var(--color-primary));
+}
+
+:global(:root[data-nav-direction="back"]) .plane {
+  transform: scaleX(-1);
+}
+
+:global(:root[data-nav-direction="back"]) .cloud {
+  right: auto;
+  left: 4rem;
+}
+
+@keyframes fly {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes fly-back {
+  from {
+    transform: translateX(100vw);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky {
+    display: none;
+  }
+}

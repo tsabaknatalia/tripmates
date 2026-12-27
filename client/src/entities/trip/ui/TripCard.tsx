@@ -1,6 +1,6 @@
-import { Link } from "react-router";
+import { Link, useViewTransitionState } from "react-router";
 
-import { ROUTES } from "@/shared/config";
+import { ROUTES, TRIP_CARD_TRANSITION } from "@/shared/config";
 import { formatDateRange, formatMoney, todayIso } from "@/shared/lib";
 import { Card } from "@/shared/ui";
 
@@ -13,11 +13,12 @@ import type { TripSummary } from "@tripmates/shared";
 
 export function TripCard({ trip }: { trip: TripSummary }) {
   const spent = formatMoney(trip.totalSpent, trip.currency);
+  const isOpening = useViewTransitionState(ROUTES.trip(trip.id));
   return (
-    <Card as="article" className={styles.card}>
+    <Card as="article" className={styles.card} style={{ viewTransitionName: isOpening ? TRIP_CARD_TRANSITION : "none" }}>
       <div className={styles.top}>
         <h2 className={styles.title}>
-          <Link className={styles.link} to={ROUTES.trip(trip.id)} viewTransition>
+          <Link className={styles.link} to={ROUTES.trip(trip.id)} state={{ title: trip.title }} viewTransition>
             {trip.title}
           </Link>
         </h2>

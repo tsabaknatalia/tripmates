@@ -2,7 +2,7 @@ import { NavLink, useLocation } from "react-router";
 
 import { TripStatusBadge } from "@/entities/trip";
 import { DeleteTripButton } from "@/features/trip-delete";
-import { ROUTES } from "@/shared/config";
+import { ROUTES, TRIP_CARD_TRANSITION } from "@/shared/config";
 import { cx, formatDateRange } from "@/shared/lib";
 import { ButtonLink, PageHeader } from "@/shared/ui";
 
@@ -34,25 +34,27 @@ export function TripHeader({ trip }: { trip: TripDetails }) {
   const activeIndex = activeTabIndex(tabs, pathname);
   return (
     <>
-      <PageHeader
-        title={trip.title}
-        subtitle={
-          <span className={styles.subtitle}>
-            <TripStatusBadge status={trip.status} />
-            {trip.destination} · {formatDateRange(trip.startDate, trip.endDate)}
-          </span>
-        }
-        actions={
-          isOwner ? (
-            <>
-              <ButtonLink to={ROUTES.tripEdit(trip.id)} variant="secondary" size="small">
-                Редагувати
-              </ButtonLink>
-              <DeleteTripButton tripId={trip.id} title={trip.title} />
-            </>
-          ) : null
-        }
-      />
+      <div style={{ viewTransitionName: TRIP_CARD_TRANSITION }}>
+        <PageHeader
+          title={trip.title}
+          subtitle={
+            <span className={styles.subtitle}>
+              <TripStatusBadge status={trip.status} />
+              {trip.destination} · {formatDateRange(trip.startDate, trip.endDate)}
+            </span>
+          }
+          actions={
+            isOwner ? (
+              <>
+                <ButtonLink to={ROUTES.tripEdit(trip.id)} variant="secondary" size="small">
+                  Редагувати
+                </ButtonLink>
+                <DeleteTripButton tripId={trip.id} title={trip.title} />
+              </>
+            ) : null
+          }
+        />
+      </div>
       <nav aria-label="Розділи поїздки">
         <ul className={styles.tabs}>
           {tabs.map((tab, index) => (

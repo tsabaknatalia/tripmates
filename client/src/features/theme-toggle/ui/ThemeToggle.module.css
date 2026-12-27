@@ -1,8 +1,69 @@
-.select {
-  min-height: 2.25rem;
-  padding: 0 var(--space-2);
+.group {
+  --option-size: 2.25rem;
+  --group-gap: 0.1875rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--option-size));
+  min-width: 0;
+  margin: 0;
+  padding: var(--group-gap);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+}
+
+.thumb {
+  position: absolute;
+  top: var(--group-gap);
+  left: var(--group-gap);
+  width: var(--option-size);
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  transition: transform 320ms var(--motion-ease);
+}
+
+.group:has(input[value="light"]:checked) .thumb {
+  transform: translateX(100%);
+}
+
+.group:has(input[value="dark"]:checked) .thumb {
+  transform: translateX(200%);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 320ms var(--motion-ease);
+}
+
+.option:has(:checked) {
+  color: var(--color-on-primary);
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .option {
+    transition: none;
+  }
 }

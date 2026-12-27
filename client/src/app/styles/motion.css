@@ -1,6 +1,7 @@
 :root {
-  --motion-page: 420ms;
+  --motion-page: 800ms;
   --motion-tab: 280ms;
+  --motion-morph: 450ms;
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -10,23 +11,64 @@
 }
 
 ::view-transition-old(page-content) {
-  animation: page-turn-out var(--motion-page) var(--motion-ease) both;
-  transform-origin: left center;
+  animation: air-out var(--motion-page) var(--motion-ease) both;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-new(page-content) {
-  animation: page-turn-in var(--motion-page) var(--motion-ease) both;
-  transform-origin: right center;
+  animation: air-in var(--motion-page) var(--motion-ease) both;
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-size: 300% 100%;
+  mix-blend-mode: normal;
 }
 
 :root[data-nav-direction="back"]::view-transition-old(page-content) {
-  animation-name: page-turn-back-out;
-  transform-origin: right center;
+  animation-name: air-back-out;
 }
 
 :root[data-nav-direction="back"]::view-transition-new(page-content) {
-  animation-name: page-turn-back-in;
-  transform-origin: left center;
+  animation-name: air-back-in;
+  mask-image: linear-gradient(270deg, #000 40%, transparent 60%);
+}
+
+::view-transition-group(trip-card),
+::view-transition-group(tab-highlight) {
+  animation-duration: var(--motion-morph);
+  animation-timing-function: var(--motion-ease);
+}
+
+::view-transition-old(trip-card),
+::view-transition-new(trip-card) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+:root[data-theme-reveal] *,
+:root[data-theme-reveal] *::after {
+  view-transition-name: none !important;
+}
+
+:root[data-theme-reveal]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-reveal]::view-transition-new(root) {
+  animation: theme-reveal 600ms var(--motion-ease) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(flight) {
+  z-index: 1;
+}
+
+::view-transition-old(flight) {
+  display: none;
+}
+
+::view-transition-new(flight) {
+  animation: none;
 }
 
 ::view-transition-old(trip-tab) {
@@ -45,31 +87,47 @@
   animation-name: slide-in-from-left;
 }
 
-@keyframes page-turn-out {
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+
+  to {
+    clip-path: circle(150% at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+@keyframes air-out {
   to {
     opacity: 0;
-    transform: perspective(1600px) rotateY(-16deg) translateX(-4%);
+    transform: translateX(3rem);
   }
 }
 
-@keyframes page-turn-in {
+@keyframes air-in {
   from {
-    opacity: 0;
-    transform: perspective(1600px) rotateY(16deg) translateX(4%);
+    mask-position: 100% 0;
+  }
+
+  to {
+    mask-position: 0 0;
   }
 }
 
-@keyframes page-turn-back-out {
+@keyframes air-back-out {
   to {
     opacity: 0;
-    transform: perspective(1600px) rotateY(16deg) translateX(4%);
+    transform: translateX(-3rem);
   }
 }
 
-@keyframes page-turn-back-in {
+@keyframes air-back-in {
   from {
-    opacity: 0;
-    transform: perspective(1600px) rotateY(-16deg) translateX(-4%);
+    mask-position: 0 0;
+  }
+
+  to {
+    mask-position: 100% 0;
   }
 }
 
@@ -143,6 +201,7 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+    mask-image: none !important;
   }
 
   .motion-stagger > * {
