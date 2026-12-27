@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 
+import { applyTheme, revealTheme } from "../model/revealTheme";
 import { THEMES, useThemeStore, type Theme } from "../model/themeStore";
 
+import { ThemeIcon } from "./ThemeIcon";
 import styles from "./ThemeToggle.module.css";
 
 const THEME_LABELS: Record<Theme, string> = { system: "Як у системі", light: "Світла", dark: "Темна" };
@@ -11,26 +13,34 @@ export function ThemeToggle() {
   const setTheme = useThemeStore((state) => state.setTheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "system") {
-      delete root.dataset.theme;
-      return;
-    }
-    root.dataset.theme = theme;
+    applyTheme(theme);
   }, [theme]);
 
+  const chooseTheme = (origin: Element, option: Theme) => {
+    revealTheme(origin, () => {
+      applyTheme(option);
+      setTheme(option);
+    });
+  };
+
   return (
-    <select
-      className={styles.select}
-      aria-label="Тема оформлення"
-      value={theme}
-      onChange={(event) => { setTheme(event.target.value as Theme); }}
-    >
+    <fieldset className={styles.group}>
+      <legend className="visually-hidden">Тема оформлення</legend>
+      <span className={styles.thumb} aria-hidden="true" />
       {THEMES.map((option) => (
-        <option key={option} value={option}>
-          {THEME_LABELS[option]}
-        </option>
+        <label key={option} className={styles.option} title={THEME_LABELS[option]}>
+          <input
+            type="radio"
+            className={styles.input}
+            name="theme"
+            value={option}
+            checked={theme === option}
+            onChange={(event) => { chooseTheme(event.currentTarget, option); }}
+          />
+          <ThemeIcon theme={option} />
+          <span className="visually-hidden">{THEME_LABELS[option]}</span>
+        </label>
       ))}
-    </select>
+    </fieldset>
   );
 }

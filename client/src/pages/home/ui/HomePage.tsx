@@ -4,6 +4,7 @@ import { cx, useDocumentTitle } from "@/shared/lib";
 import { ButtonLink, Card } from "@/shared/ui";
 
 import styles from "./HomePage.module.css";
+import { PlanExample } from "./PlanExample";
 
 const FEATURES = [
   { title: "Спільний план", text: "Маршрут поїздки по днях: що, де й коли, видно всім учасникам." },
@@ -42,6 +43,7 @@ export function HomePage() {
           </li>
         ))}
       </ul>
+      <PlanExample />
     </>
   );
 }

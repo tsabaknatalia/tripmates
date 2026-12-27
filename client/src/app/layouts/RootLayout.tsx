@@ -4,6 +4,7 @@ import { Outlet, ScrollRestoration } from "react-router";
 import { Loader } from "@/shared/ui";
 import { AppHeader } from "@/widgets/app-header";
 
+import { FlightOverlay } from "./FlightOverlay";
 import styles from "./RootLayout.module.css";
 import { useNavigationDirection } from "./useNavigationDirection";
 
@@ -21,6 +22,7 @@ export function RootLayout() {
         </Suspense>
       </main>
       <footer className={styles.footer}>TripMates · курсовий проєкт, 2026</footer>
+      <FlightOverlay />
       <ScrollRestoration />
     </div>
   );
