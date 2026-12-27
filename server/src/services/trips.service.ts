@@ -1,4 +1,5 @@
-import { NotFoundError } from "../errors/app-error.js";
+import { NotFoundError, ValidationError } from "../errors/app-error.js";
+import { activitiesRepository } from "../repositories/activities.repository.js";
 import { tripsRepository } from "../repositories/trips.repository.js";
 
 import { accessService } from "./access.service.js";
@@ -45,6 +46,13 @@ export const tripsService = {
 
   update: async (tripId: string, userId: string, input: TripInput): Promise<TripDetails> => {
     await accessService.requireOwner(tripId, userId);
+    const activities = await activitiesRepository.list(tripId);
+    if (activities.some((activity) => activity.date < input.startDate)) {
+      throw new ValidationError({ startDate: "У плані є пункти раніше цієї дати" });
+    }
+    if (activities.some((activity) => activity.date > input.endDate)) {
+      throw new ValidationError({ endDate: "У плані є пункти пізніше цієї дати" });
+    }
     await tripsRepository.update(tripId, input);
     return loadDetails(tripId, userId);
   },
